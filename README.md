@@ -1,202 +1,81 @@
-# 🧵 ForumHub API
+# 💬 ForumHub API
 
-API REST desenvolvida com **Spring Boot 3** para gerenciamento de tópicos de fórum, com autenticação básica, validações de negócio e persistência em banco de dados.
+Projeto desenvolvido como parte do challenge da trilha **Java e Spring Framework** do programa **Oracle Next Education (ONE)** em parceria com a **Alura**.
 
-Projeto construído seguindo boas práticas de arquitetura em camadas (**Controller, Service, Repository, DTO**).
+O ForumHub é uma API REST que simula o funcionamento de um fórum de discussões, permitindo o gerenciamento de tópicos através de operações de criação, leitura, atualização e exclusão.
 
 ---
 
 ## 🚀 Tecnologias utilizadas
 
-- Java 17
-- Spring Boot 3
-- Spring Web
+- Java
+- Spring Boot
 - Spring Data JPA
-- Spring Security (Basic Auth)
 - Hibernate
-- Flyway
-- MySQL
+- PostgreSQL
+- Bean Validation
 - Maven
+- IntelliJ IDEA
+- Git e GitHub
 
 ---
 
-## 🔐 Segurança
+## 📌 Funcionalidades
 
-A API é protegida por **Basic Authentication**.
+A API permite realizar as seguintes operações:
 
-Credenciais padrão para acesso:
-
-- **Usuário:** `admin`
-- **Senha:** `123456`
-
-Todas as requisições (exceto configurações internas) exigem autenticação.
-
----
-
-## ✅ Funcionalidades
-
-- ✔️ Cadastro de tópicos
-- ✔️ Listagem de todos os tópicos
-- ✔️ Detalhamento de tópico por ID
-- ✔️ Atualização de tópico
-- ✔️ Exclusão de tópico
-- ✔️ Validação de dados
-- ✔️ Regras de negócio para evitar duplicidade
-- ✔️ Retorno de status HTTP adequados
-- ✔️ Autenticação com login e senha
+- Criar um novo tópico
+- Listar todos os tópicos
+- Visualizar detalhes de um tópico específico
+- Atualizar um tópico existente
+- Deletar um tópico
 
 ---
 
-## 📂 Estrutura do projeto
+## 🌐 Endpoints da API
 
-```text
-src/
-└── main/
-    └── java/
-        └── br/
-            └── com/
-                └── alura/
-                    └── forum/
-                        └── forumhub/
-                            ├── ForumhubApplication.java
-                            │
-                            ├── infra.security/
-                            │   ├── SecurityConfig.java
-                            │   ├── SecurityFilter.java
-                            │   └── TokenService.java
-                            │
-                            ├── topico/
-                            │    ├── Topico.java
-                            │    │
-                            │    ├── controller/
-                            │    │   └── TopicoController.java
-                            │    │
-                            │    ├── dto/
-                            │    │   ├── TopicoRequest.java
-                            │    │   ├── TopicoUpdateRequest.java
-                            │    │   └── TopicoResponse.java
-                            │    │
-                            │    ├── repository/
-                            │    │   └── TopicoRepository.java
-                            │    │
-                            │    └── service/
-                            │        └── TopicoService.java
-                            └── usuario/
-                                    ├── AutenticacaoController.java
-                                    ├── DadosAutenticacao.java
-                                    ├── DadosTokenJWT.java
-                                    ├── Usuario.java
-                                    ├── UsuarioRepository.java
-                                    └── UsuarioService.java
+### Criar tópico
 
-
-```
----
-
-## 🔁 Endpoints da API
-### 📌 Criar tópico
 
 POST /topicos
 
-```
-JSON
-{
-  "titulo": "Dúvida Spring Boot",
-  "mensagem": "Erro ao subir aplicação",
-  "autor": "Layla",
-  "curso": "Spring Boot"
-}
-```
-📌 Listar tópicos
 
-- GET /topicos
+### Listar tópicos
 
-📌 Detalhar tópico por ID
 
-- GET /topicos/{id}
+GET /topicos
 
-📌 Atualizar tópico
 
-- PUT /topicos/{id}
+### Detalhar tópico
 
-```
-JSON
-{
-  "titulo": "Título atualizado",
-  "mensagem": "Mensagem atualizada",
-  "autor": "Layla",
-  "curso": "Spring Boot"
-}
-```
 
-📌 Excluir tópico
+GET /topicos/{id}
 
-- DELETE /topicos/{id}
+
+### Atualizar tópico
+
+
+PUT /topicos/{id}
+
+
+### Deletar tópico
+
+
+DELETE /topicos/{id}
+
 
 ---
 
-## 🧠 Regras de negócio
+## 👨‍💻 Autor
 
-- Não é permitido cadastrar ou atualizar um tópico com o mesmo título e mensagem
+Projeto desenvolvido por:
 
-- As operações de PUT e DELETE verificam se o tópico existe
+**Pedro Henrique**
 
-- Caso o tópico não exista, a API retorna 404 - Not Found
-
-- Conflitos de duplicidade retornam 409 - Conflict
+Durante o programa **Oracle Next Education (ONE)**.
 
 ---
 
-## 🧪 Testes da API
+## 📜 Licença
 
-Os testes podem ser realizados utilizando:
-
-- Insomnia
-
-- Postman
-
-Lembre-se de configurar Basic Auth com as credenciais da aplicação.
-
----
-
-## ▶️ Como executar o projeto
-### Pré-requisitos
-
-- Java 17
-
-- MySQL
-
-- Maven
-
-### Passo a passo:
-
-- Clone o repositório
-
-- Configure o banco de dados no arquivo application.properties
-
-- Execute o projeto:
-
-./mvnw spring-boot:run
-
-
-A aplicação estará disponível em:
-
-http://localhost:8081
-
----
-
-## 🧾 Migrações de banco
-
-As migrações de banco de dados são gerenciadas via Flyway e executadas automaticamente na inicialização da aplicação.
-
-📌 Status do projeto
-
-✅ Funcional
-
-✅ Segurança aplicada
-
-✅ Pronto para avaliação / entrega
-
-Projeto desenvolvido com foco em boas práticas, organização e clareza de código.
-
-- Ainda em desenvolvimento.
+Este projeto foi desenvolvido para fins educacionais.
